@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/style1.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-5">
+  <div class="text-center">
+    <h2 class="my-5">게시글 작성</h2>
+  </div>
+  <hr class="mb-4">
+  <div>
+    <form>
+    <table class="table">
+      <tr>
+        <td>
+          <label for="title" class="py-2">제목</label>
+        </td>
+        <td>
+          <input type="text" id="title" name="title" class="form-control" placeholder="제목을 입력하세요">
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <label for="writer" class="py-2">작성자</label>
+        </td>
+        <td>
+          <input type="text" id="writer" name="writer" class="form-control" placeholder="작성자를 입력하세요">
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" class="content">
+          <textarea class="form-control" placeholder="내용을 입력하세요" style="height: 300px;"></textarea>
+        </td>
+      </tr>
+    </table>
+    <div class="text-center">
+      <button class="btn btn-warning mx-2" type="button" onclick="location.href='postForm.html'">등록</button>
+      <button class="btn btn-danger mx-2" type="button" onclick="location.href='postForm.html'">취소</button>
+    </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <link th:href="@{/css/bootstrap.min.css}"
+        href="../css/bootstrap.min.css" rel="stylesheet">
+  <link th:href="@{/css/style1.css}"
+        href="../css/style1.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-5">
+  <div class="text-center">
+    <h2 class="my-5">게시글 내용</h2>
+  </div>
+  <hr class="mb-4">
+  <div>
+    <table class="table">
+      <tr>
+        <td th:text="${post.title}">제목1</td>
+        <td th:text="${post.writer}">작성자1</td>
+        <td th:text="'조회수 : ' + ${post.viewCount}">조회수 : 0</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="content" th:text="${post.content}">
+          내용1
+        </td>
+      </tr>
+    </table>
+    <div class="text-center">
+        <button class="btn btn-primary mx-2" type="button"
+                th:onclick="|location.href='@{/board}'|"
+                onclick="location.href='postForm.html'">목록</button>
+
+        <button class="btn btn-warning mx-2" type="button"
+                th:onclick="|location.href='@{/board/editPost/{postId}(postId=${post.postId})}'|"
+                onclick="location.href='postForm.html'">수정</button>
+
+        <button class="btn btn-danger mx-2" type="button"
+                th:onclick="|location.href='@{/board/deletePost/{postId}(postId=${post.postId})}'|"
+                onclick="location.href='postForm.html'">삭제</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

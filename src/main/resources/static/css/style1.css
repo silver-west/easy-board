@@ -1,0 +1,12 @@
+.container {
+    max-width: 600px;
+}
+
+.table th, td {
+    text-align: center;
+}
+
+.content {
+    height: 300px;
+    line-height: 300px;
+}
