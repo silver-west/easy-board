@@ -38,27 +38,27 @@ public class BoardController {
     }
 
     @GetMapping("post/{postId}")
-    public String post(@PathVariable Long postId, Model model) {
+    public String post(@PathVariable("postId") Long postId, Model model) {
         Post post = postRepository.viewCountUp(postId);
         model.addAttribute("post", post);
         return "board/post";
     }
 
     @GetMapping("editPost/{postId}")
-    public String editPost(@PathVariable Long postId, Model model) {
+    public String editPost(@PathVariable("postId") Long postId, Model model) {
         Post post = postRepository.findByPostId(postId);
         model.addAttribute("post", post);
         return "board/editPost";
     }
 
     @GetMapping("deletePost/{postId}")
-    public String deletePost(@PathVariable Long postId) {
+    public String deletePost(@PathVariable("postId") Long postId) {
         postRepository.deletePost(postId);
         return "redirect:/board";
     }
 
     @PostMapping("editPost/{postId}")
-    public String editPostPro(@PathVariable Long postId, @ModelAttribute Post post) {
+    public String editPostPro(@PathVariable("postId") Long postId, @ModelAttribute Post post) {
         postRepository.editPost(postId, post);
         return "redirect:/board/post/{postId}";
     }
